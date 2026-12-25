@@ -1,0 +1,190 @@
+:root {
+  --blue: #6dadbf;
+  --light: #a5cfda;
+  --dark: #333;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background: #fff;
+  font: 16px/1.6 "Open Sans", sans-serif;
+}
+
+.container {
+  width: min(1140px, 100% - 50px);
+  margin: 0 auto;
+}
+
+/* Шапка */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 80px;
+}
+
+.logo {
+  color: #b5b5b5;
+  font: 32px/1 "Varela Round", sans-serif;
+  text-decoration: none;
+}
+
+.burger {
+  width: 24px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  /* три полоски */
+  background: linear-gradient(#111 0 3px, transparent 3px 9px, #111 9px 12px, transparent 12px 18px, #111 18px 21px, transparent 21px);
+  cursor: pointer;
+}
+
+/* Меню открывается атрибутом popover, скрипт не нужен */
+.menu {
+  inset: 0 0 0 auto;
+  width: 250px;
+  height: 100%;
+  padding: 60px 30px;
+  border: 0;
+  background: var(--dark);
+}
+
+.menu::backdrop {
+  background: rgb(0 0 0 / 50%);
+}
+
+.menu a {
+  display: block;
+  padding: 8px 0;
+  color: #fff;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  color: var(--light);
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 32px;
+  cursor: pointer;
+}
+
+/* Карточки */
+.steps {
+  position: relative;
+  padding: 228px 0 60px;
+  background: var(--blue);
+}
+
+.blob {
+  position: absolute;
+  top: 60px;
+  left: calc(50% - 560px);
+  width: 1120px;
+  height: 1002px;
+  fill: var(--light);
+}
+
+.cards {
+  position: relative; /* поверх пятна */
+  display: grid;
+  grid-template-columns: repeat(2, 353px);
+  justify-content: center;
+  gap: 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: 20px 30px;
+  border: 3px solid var(--blue);
+  border-radius: 20px 0;
+  background: #fff;
+}
+
+.card h2 {
+  margin-bottom: 20px;
+  color: var(--blue);
+  font: 700 48px/1.1 Montserrat, sans-serif;
+}
+
+.card p {
+  color: #757575;
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.8;
+}
+
+/* Подвал */
+.footer {
+  padding: 49px 25px;
+  background: var(--dark);
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+}
+
+.footer p {
+  max-width: 417px;
+  margin: 0 auto;
+}
+
+/* Планшет */
+@media (max-width: 1199px) {
+  .container {
+    width: min(720px, 100% - 50px);
+  }
+
+  .steps {
+    padding-top: 174px;
+  }
+
+  .blob {
+    left: max(25px, 50% - 360px);
+    width: min(720px, 100% - 50px);
+    height: 780px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 315px));
+    padding: 0 25px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}
+
+/* Телефон */
+@media (max-width: 767px) {
+  .steps {
+    padding-top: 108px;
+  }
+
+  .blob {
+    height: 445px;
+  }
+
+  .cards {
+    grid-template-columns: minmax(0, 400px);
+    gap: 18px;
+    padding: 0 57px;
+  }
+}
+
+@media (max-width: 359px) {
+  .cards {
+    padding: 0 25px;
+  }
+}
